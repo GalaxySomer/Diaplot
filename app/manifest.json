@@ -1,13 +1,13 @@
 {
  "schema": 1,
  "app": "Diaplot",
- "version": "1.1.1",
+ "version": "1.1.2",
  "date": "2026-12-03",
  "repo": "GalaxySomer/Diaplot",
  "branch": "main",
  "hub": {
-  "latest": "2.4.0",
-  "release": "https://github.com/GalaxySomer/Mitschriften_HUB/releases/tag/hub-v2.4.0"
+  "latest": "2.4.5",
+  "release": "https://github.com/GalaxySomer/Mitschriften_HUB/releases/tag/hub-v2.4.5"
  },
  "requires": {
   "hub": "2.3.0"
@@ -20,9 +20,9 @@
    "icon": "◆",
    "desc": "Diagramme (Säulen, Balken, Linie, Kreis, Punkte) mit Datentabelle, Koordinatensysteme mit Funktionen, Vektorgrafiken und Bilder beschriften. Export als PNG und SVG, Drag & Drop in Skriva und Bearbeiten von Skriva-Grafiken.",
    "deps": [],
-   "version": "1.0.5",
-   "size": 144069,
-   "hash": "4f17d35fc82c288f3b746d7e5a2dd157089d461ff2897d152e340c5d3f514b1b"
+   "version": "1.0.6",
+   "size": 144184,
+   "hash": "6dec124c5908a100e49fb7bf74e68ba3a5339d0ad7f6ccad840704420366b544"
   },
   {
    "id": "funktionsgrafik",
@@ -52,15 +52,15 @@
    "path": "index.template.html",
    "feature": "core",
    "type": "template",
-   "size": 3300,
-   "sha256": "b6e392720c5ed85d548a655d276bae0d0f60928971ff4afce06d01ac6af8f5c5"
+   "size": 3334,
+   "sha256": "7a25e0765853b287acf3639b01289c698fd747da9873fcd6d0195d6c40073a01"
   },
   {
    "path": "core/css/100-diaplot.css",
    "feature": "core",
    "type": "css",
-   "size": 19198,
-   "sha256": "63f8a77a5b04cd9a47e90527fefde30ee6edd97a351d0d73cfd2b57debbbe4bb"
+   "size": 19279,
+   "sha256": "556d72f5ac7c3290e9997c61411a592936d43432853725821ceab16332089142"
   },
   {
    "path": "core/css/110-viz.css",

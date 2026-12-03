@@ -216,3 +216,4 @@ body.dropping #stage::after { content: "Hier loslassen zum Öffnen"; position: a
 #grDlg button:hover { border-color: #a9b1c4; }
 #grDlg .gr-head button.primary { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff; border-color: transparent; border-radius: 99px; padding: 4px 16px; font-weight: 600; }
 #grDlg input:not([type=checkbox]):not([type=color]):not([type=range]), #grDlg select, #grDlg textarea { border: 1px solid var(--line-2); border-radius: 6px; background: #fff; }
+#hub-switcher:not(.on) { display: none; }   /* App-Umschalter, füllt der HUB */
