@@ -2,6 +2,12 @@
 
 Diaplot ist die Grafik-App im HUB: Diagramme, Koordinatensysteme, Zeichnungen und beschriftete Bilder – gemacht für Mitschriften in [Skriva](https://github.com/GalaxySomer/Skriva).
 
+## So ist Diaplot aufgebaut
+
+- **Startseite**: oben die Arten (Diagramm, Koordinatensystem, Zeichnung, Bild beschriften, Funktionsgrafik), darunter „Meine Grafiken“. Vorlagen klappen auf Wunsch auf.
+- **Bearbeiten**: in der Mitte die Grafik, rechts nur das Wichtigste. Seltener gebrauchte Einstellungen (Beschriftung, Farben, Linie und Deckkraft, Bereich, Zeichenfläche …) sind zugeklappt. Bei Zeichnungen schweben die Werkzeuge über der Fläche.
+- **Kopfzeile**: ‹ zurück zur Startseite, Name, Rückgängig, ⋯ (Kopieren, PNG, SVG, Datei speichern und öffnen) und **⠿ In Mitschrift ziehen**.
+
 ## Was Diaplot kann
 
 - **Diagramme**: Säulen, Balken, Linie, Kreis und Punkte aus einer Datentabelle (Werte aus Excel oder Skriva direkt einfügen), eigene Farben, Werte an den Säulen, Titel und Achsen.

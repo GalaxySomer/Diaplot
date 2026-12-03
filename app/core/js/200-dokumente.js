@@ -80,17 +80,18 @@ async function refreshImages(doc) {
   doc.thumb = await Render.png(svg, 160 / w);
 }
 
-/* ---------- Bibliothek links ---------- */
+/* ---------- Meine Grafiken (Startseite) ---------- */
 const Lib = {
   render() {
     const q = $("libSearch").value.trim().toLowerCase();
     const list = Docs.list.filter(d => !q || d.name.toLowerCase().includes(q) || KINDS[d.kind].name.toLowerCase().includes(q));
     $("libCount").textContent = Docs.list.length || "";
+    $("libSearch").hidden = Docs.list.length < 9;
     const when = t => { const d = new Date(t), now = new Date(); return d.toDateString() === now.toDateString() ? d.toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" }) : d.toLocaleDateString("de-DE", { day: "2-digit", month: "2-digit" }); };
-    $("libList").innerHTML = list.length ? list.map(d => '<div class="lib-item' + (App.doc && App.doc.id === d.id ? " on" : "") + '" draggable="true" data-id="' + d.id + '" title="Öffnen · zum Einfügen in eine Mitschrift ziehen">' +
-      '<span class="th" style="background-image:url(' + (d.thumb || "") + ')"></span><span style="min-width:0"><div class="nm">' + esc(d.name) + '</div><div class="sub">' + KINDS[d.kind].icon + " " + esc(KINDS[d.kind].name) + " · " + when(d.updated) +
-      (Link.of(d.id) ? ' · <span class="lk">↔ Skriva</span>' : "") + '</div></span><button class="x" data-del="' + d.id + '" title="Löschen">✕</button></div>').join("")
-      : '<div class="lib-empty">' + (q ? "Nichts gefunden." : "Noch keine Grafiken.<br>Erstelle oben mit <b>＋ Neu</b> die erste.") + "</div>";
+    $("libList").innerHTML = list.length ? list.map(d => '<div class="lib-item" draggable="true" data-id="' + d.id + '" title="Öffnen · zum Einfügen in eine Mitschrift ziehen">' +
+      '<span class="th" style="background-image:url(' + (d.thumb || "") + ')"></span><div class="nm">' + esc(d.name) + '</div><div class="sub">' + esc(KINDS[d.kind].name) + " · " + when(d.updated) +
+      (Link.of(d.id) ? ' · <span class="lk">↔ Skriva</span>' : "") + '</div><button class="x" data-del="' + d.id + '" title="Löschen">✕</button></div>').join("")
+      : '<div class="lib-empty">' + (q ? "Nichts gefunden." : "Hier erscheinen deine Grafiken.") + "</div>";
   }
 };
 $("libSearch").addEventListener("input", () => Lib.render());
@@ -112,5 +113,3 @@ $("libList").addEventListener("dragstart", e => {
   if (!d) return;
   Drag.fill(e, d, it.querySelector(".th"));
 });
-$("btnLib").onclick = () => { document.body.classList.toggle("no-lib"); prefs.set("lib", !document.body.classList.contains("no-lib")); App.fit(); };
-if (prefs.get("lib", true) === false) document.body.classList.add("no-lib");

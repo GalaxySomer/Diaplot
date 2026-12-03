@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "app": "Diaplot",
- "version": "1.0.0",
+ "version": "1.1.0",
  "date": "2026-12-03",
  "repo": "GalaxySomer/Diaplot",
  "branch": "main",
@@ -20,9 +20,9 @@
    "icon": "◆",
    "desc": "Diagramme (Säulen, Balken, Linie, Kreis, Punkte) mit Datentabelle, Koordinatensysteme mit Funktionen, Vektorgrafiken und Bilder beschriften. Export als PNG und SVG, Drag & Drop in Skriva und Bearbeiten von Skriva-Grafiken.",
    "deps": [],
-   "version": "1.0.0",
-   "size": 144946,
-   "hash": "3fde23492cce500c13ba4c32ae9ffeaa8ea90a1a56f0702c4911842ee898f511"
+   "version": "1.0.4",
+   "size": 143828,
+   "hash": "80e4ebb53831711aad5bd659d4d75a223f832db8a9b544c8ca88271f5586be33"
   },
   {
    "id": "funktionsgrafik",
@@ -31,9 +31,9 @@
    "desc": "Das Grafik-Werkzeug aus Skriva: Funktionsgrafiken für Wirtschaft und Mathe mit Schnittpunkten, Flächen, Hilfslinien und Wertekästen. Nötig, um Skriva-Grafiken in Diaplot zu öffnen.",
    "deps": [],
    "required": false,
-   "version": "1.0.0",
-   "size": 58825,
-   "hash": "e249888136ab3a8c80d78a5ef36e52e5dc2f3bedac30424edb2b13452851d43b"
+   "version": "1.0.1",
+   "size": 58640,
+   "hash": "1c42a61663bc45fd7574306fe703f379be744c5a9ab69466ab150a23bc540a74"
   },
   {
    "id": "vorlagen",
@@ -52,15 +52,15 @@
    "path": "index.template.html",
    "feature": "core",
    "type": "template",
-   "size": 3814,
-   "sha256": "46c54f9d203a969decd9b68fecbc796a76d09549c14c792208a8358a6044d727"
+   "size": 3235,
+   "sha256": "76dfb3e0179c6fcc6d717f8dcc86af383a1e2e006252abd00d1237b8ee1d3d0b"
   },
   {
    "path": "core/css/100-diaplot.css",
    "feature": "core",
    "type": "css",
-   "size": 19016,
-   "sha256": "54af9d3afaf7628ac2acc6cff7e7c1589cbc667a8d0ad9e01727fee23a769e30"
+   "size": 19165,
+   "sha256": "50c0354a09c67081d06898c4fe6d4fa0ab07ecf4f501510b4ec7d011f1cc5a13"
   },
   {
    "path": "core/css/110-viz.css",
@@ -101,36 +101,36 @@
    "path": "core/js/200-dokumente.js",
    "feature": "core",
    "type": "js",
-   "size": 7523,
-   "sha256": "30a1eab9939276ac9ac9f0ea005c8d9ee623f891b1cf08b23b23ed3caa0607b3"
+   "size": 7209,
+   "sha256": "46978c4f532f60766f45d2464d3e027b019413e18e53b941d40ad0d73b535d97"
   },
   {
    "path": "core/js/300-inspektor.js",
    "feature": "core",
    "type": "js",
-   "size": 4098,
-   "sha256": "08f22171014186fc7cf772a125a2b9c04d717a623b9b675649fb54e56d806af7"
+   "size": 4573,
+   "sha256": "33db0bc2cd56137ef04749aa57aab0b94bb3639dad3167ff05c8f3671b02185e"
   },
   {
    "path": "core/js/310-diagramm.js",
    "feature": "core",
    "type": "js",
-   "size": 9393,
-   "sha256": "4903b1bd42ce1a702d5f3ff23a2e0c0937e3083f48dea3938d10bc21306c37af"
+   "size": 9188,
+   "sha256": "4366fe768322fefe415a308d7d863a792e47c6f90b7577c2a945f46676353869"
   },
   {
    "path": "core/js/320-koordinatensystem.js",
    "feature": "core",
    "type": "js",
-   "size": 10249,
-   "sha256": "3308c2101cd6b41460857481d22c01ebe5f3780b29a5136017d81408fd7a5591"
+   "size": 10014,
+   "sha256": "12d4b5530514e6585a8296c4fa680ba8c8fdfc8112cc5204176a40bacde4178a"
   },
   {
    "path": "core/js/330-zeichnen.js",
    "feature": "core",
    "type": "js",
-   "size": 27536,
-   "sha256": "8bf9e8541866f9cab81703f82168d322aa67c6e78d6e70ffdb1fd704c7590838"
+   "size": 27319,
+   "sha256": "02e98ec3332d4dfca4c3d60e6ba79dca6daa7db46dc32c026db1f069e042d82d"
   },
   {
    "path": "features/funktionsgrafik/js/330-grafik-werkzeug.js",
@@ -143,22 +143,22 @@
    "path": "features/funktionsgrafik/js/340-funktionsgrafik-editor.js",
    "feature": "funktionsgrafik",
    "type": "js",
-   "size": 2007,
-   "sha256": "57243edd37e0d7b9269c40dabd414bf26866b9219c07b835a512b31387eac930"
+   "size": 1822,
+   "sha256": "683ae211717b180ee1526f057a6c0b3ba6aa4f324aaafa4d280d8823154ac14d"
   },
   {
    "path": "core/js/400-app.js",
    "feature": "core",
    "type": "js",
-   "size": 12774,
-   "sha256": "99d7ac633757acc01f506f4b1d9b0b4d52b5421d36f6b8e3628f69ccb0120d15"
+   "size": 12543,
+   "sha256": "67d31b187db810c49d1468042f3fba3e413e3e4d868d6e9a4e969ef07c272510"
   },
   {
    "path": "core/js/450-hub-link.js",
    "feature": "core",
    "type": "js",
-   "size": 3637,
-   "sha256": "a96f8dcf86a350a304b00b40df2296cee4be6677abf2f158087451964cab27d8"
+   "size": 3676,
+   "sha256": "a98b7a58f61423824dbc98331193743156dbb4f5073ae918d1887b6db2642450"
   },
   {
    "path": "features/vorlagen/js/500-vorlagen.js",

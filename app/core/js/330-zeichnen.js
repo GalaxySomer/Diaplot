@@ -330,7 +330,7 @@ function makeDrawEditor(ctx, isImage) {
     if (t === "img") { pickImg(null); return; }
     tool = t;
     if (t !== "select") sel = [];
-    ctx.insp.querySelectorAll(".tools button").forEach(b => b.classList.toggle("on", b.dataset.t === tool));
+    toolbar.querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.t === tool));
     render(); inspector();
   }
 
@@ -338,23 +338,23 @@ function makeDrawEditor(ctx, isImage) {
   function inspector() {
     const I = ctx.insp, keepScroll = I.scrollTop; I.innerHTML = "";
     const list = shapes(), cur = sel.map(i => list[i]).filter(Boolean), one = cur[0];
-    const tl = UI.sec(I, "Werkzeuge"), tg = UI.el('<div class="tools"></div>');
-    DRAW_TOOLS.forEach(([t, ic, title]) => { const b = UI.el('<button type="button" title="' + esc(title) + '">' + ic + "</button>"); b.dataset.t = t; b.classList.toggle("on", t === tool); b.onclick = () => setTool(t); tg.appendChild(b); });
-    tl.appendChild(tg);
     const v = k => one && one[k] != null ? one[k] : def[k];
-    const st = UI.sec(I, cur.length ? (cur.length === 1 ? "Ausgewählt: " + shapeName(one) : cur.length + " Formen ausgewählt") : "Stil für neue Formen");
+    const st = UI.sec(I, cur.length ? (cur.length === 1 ? shapeName(one) : cur.length + " Formen") : "Farbe");
     st.insertAdjacentHTML("beforeend", '<div class="ip-f">Linie und Text</div>');
     UI.swatches(st, v("color"), c => apply("color", c, "color"));
     const showFill = !cur.length ? ["rect", "ellipse", "triangle", "select"].includes(tool) : cur.some(s => BOXY.has(s.t) && s.t !== "axes");
     if (showFill) {
       st.insertAdjacentHTML("beforeend", '<div class="ip-f">Füllung</div>');
       UI.swatches(st, one ? (one.fill ? one.fc || one.color : "none") : (def.fill ? def.fc : "none"), c => apply("fillc", c, "fill"), true);
-      UI.range(st, "Deckkraft der Füllung", Math.round((one && one.fill ? (one.fo != null ? one.fo : one.fc ? 1 : .25) : def.fo) * 100), 5, 100, 5, x => apply("fo", x / 100, "fo"), x => x + " %");
     }
-    UI.range(st, "Strichstärke", v("w"), 0, 16, 1, x => apply("w", x, "w"), x => x ? x + " px" : "ohne");
-    st.insertAdjacentHTML("beforeend", '<div class="ip-f">Linienart</div>');
-    UI.seg(st, [["", "━━ durchgezogen"], ["dash", "╍╍ gestrichelt"], ["dot", "┈┈ gepunktet"]], v("dash") || "", x => apply("dash", x));
-    UI.range(st, "Deckkraft", Math.round((one ? (one.op != null ? one.op : 1) : def.op) * 100), 10, 100, 5, x => apply("op", x / 100, "op"), x => x + " %");
+    // seltener gebraucht: zugeklappt
+    const more = UI.sec(I, "Linie und Deckkraft", "", true);
+    if (showFill) {
+      UI.range(more, "Deckkraft der Füllung", Math.round((one && one.fill ? (one.fo != null ? one.fo : one.fc ? 1 : .25) : def.fo) * 100), 5, 100, 5, x => apply("fo", x / 100, "fo"), x => x + " %");
+    }
+    UI.range(more, "Strichstärke", v("w"), 0, 16, 1, x => apply("w", x, "w"), x => x ? x + " px" : "ohne");
+    UI.seg(more, [["", "━━", "durchgezogen"], ["dash", "╍╍", "gestrichelt"], ["dot", "┈┈", "gepunktet"]], v("dash") || "", x => apply("dash", x));
+    UI.range(more, "Deckkraft", Math.round((one ? (one.op != null ? one.op : 1) : def.op) * 100), 10, 100, 5, x => apply("op", x / 100, "op"), x => x + " %");
     if ((!cur.length && tool === "text") || cur.some(s => s.t === "text")) {
       UI.range(st, "Schriftgröße", v("size"), 8, 96, 1, x => apply("size", x, "size"), x => x + " px");
       const r = UI.row(st);
@@ -364,17 +364,17 @@ function makeDrawEditor(ctx, isImage) {
     }
     if ((!cur.length && tool === "rect") || cur.some(s => s.t === "rect")) UI.range(st, "Ecken abrunden", v("r") || 0, 0, 40, 1, x => apply("r", x, "r"), x => x ? x + " px" : "eckig");
     if (cur.length) {
-      const ar = UI.sec(I, "Anordnen");
-      const r1 = UI.row(ar);
-      UI.btn(r1, "⤒ Vorne", () => arrange("front"), "", "Ganz nach vorne");
-      UI.btn(r1, "↑", () => arrange("up"), "", "Eine Ebene nach vorne");
-      UI.btn(r1, "↓", () => arrange("down"), "", "Eine Ebene nach hinten");
-      UI.btn(r1, "⤓ Hinten", () => arrange("back"), "", "Ganz nach hinten");
-      const r2 = UI.row(ar);
+      const r2 = UI.row(st);
       UI.btn(r2, "⧉ Duplizieren", dup, "", "Strg+D");
       UI.btn(r2, "🗑 Löschen", del, "danger", "Entf");
+      const ar = UI.sec(I, "Anordnen", "", true);
+      const r1 = UI.row(ar);
+      UI.btn(r1, "⤒", () => arrange("front"), "", "Ganz nach vorne");
+      UI.btn(r1, "↑", () => arrange("up"), "", "Eine Ebene nach vorne");
+      UI.btn(r1, "↓", () => arrange("down"), "", "Eine Ebene nach hinten");
+      UI.btn(r1, "⤓", () => arrange("back"), "", "Ganz nach hinten");
       if (cur.length > 1) {
-        const al = UI.sec(I, "Ausrichten");
+        const al = UI.sec(I, "Ausrichten", "", true);
         const a1 = UI.row(al);
         [["l", "⇤ Links"], ["c", "↔ Mitte"], ["r", "⇥ Rechts"]].forEach(([k, l]) => UI.btn(a1, l, () => align(k)));
         const a2 = UI.row(al);
@@ -382,7 +382,7 @@ function makeDrawEditor(ctx, isImage) {
         if (cur.length > 2) { const a3 = UI.row(al); UI.btn(a3, "Abstände waagerecht", () => distribute("h")); UI.btn(a3, "senkrecht", () => distribute("v")); }
       }
     }
-    const cv = UI.sec(I, isImage ? "Bild" : "Zeichenfläche");
+    const cv = UI.sec(I, isImage ? "Bild" : "Zeichenfläche", "", true);
     if (!isImage) {
       UI.range(cv, "Höhe", H(), 150, 1400, 10, x => ctx.change(() => { ctx.doc.data.h = x; }, "ch"), x => x + " px");
       UI.check(cv, "Kariert (Kästchen)", D().grid, x => ctx.change(() => { ctx.doc.data.grid = x; }));
@@ -393,7 +393,6 @@ function makeDrawEditor(ctx, isImage) {
       UI.btn(UI.row(cv), "Bild ersetzen", () => baseIn.click());
     }
     UI.check(cv, "Am Raster einrasten (Alt = frei)", snapOn, x => { snapOn = x; prefs.set("snap", x); });
-    UI.sec(I, "Tastenkürzel").insertAdjacentHTML("beforeend", '<div class="hint">V Auswahl · P Stift · L Linie · A Pfeil · R Rechteck · E Ellipse · T Text<br>Umschalt beim Zeichnen: gerade Winkel und Quadrate · Strg+D duplizieren · Pfeiltasten verschieben · Doppelklick auf Text: bearbeiten</div>');
     I.scrollTop = keepScroll;
   }
   const baseIn = UI.el('<input type="file" accept="image/*" hidden>');
@@ -404,6 +403,11 @@ function makeDrawEditor(ctx, isImage) {
     ctx.change(() => { const d = ctx.doc.data; d.base = { src: im.src, w: im.w, h: im.h }; d.h = Math.round(W * im.h / im.w); });
   };
   function shapeName(s) { return { pen: "Freihand", line: "Linie", arrow: "Pfeil", rect: "Rechteck", ellipse: "Ellipse", triangle: "Dreieck", axes: "Achsen", text: "Text", img: "Bild" }[s.t] || "Form"; }
+
+  // Werkzeuge schweben als Leiste über der Zeichenfläche
+  const toolbar = UI.el('<div class="toolbar" role="toolbar"></div>');
+  DRAW_TOOLS.forEach(([t, ic, title]) => { const b = UI.el('<button type="button" title="' + esc(title) + '">' + ic + "</button>"); b.dataset.t = t; b.classList.toggle("on", t === tool); b.onclick = () => setTool(t); toolbar.appendChild(b); });
+  ctx.above.appendChild(toolbar);
 
   inspector();
   return {

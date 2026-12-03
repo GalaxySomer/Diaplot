@@ -21,15 +21,15 @@ const Link = {
   },
   show() {
     const l = App.doc && Link.of(App.doc.id), b = $("banner");
-    $("linkChip").hidden = !l; $("btnApplyBack").hidden = !l || l.live;
+    $("linkChip").hidden = true; $("btnApplyBack").hidden = !l || l.live;   // Verbindung steht nur in der Leiste über der Grafik
     if (!l) { b.hidden = true; return; }
     $("linkChip").className = "link-chip" + (l.gone ? " gone" : "");
     $("linkChip").innerHTML = "↔ " + esc(l.source) + (l.note ? " · " + esc(l.note) : "");
     $("linkChip").title = l.gone ? "Die Mitschrift ist nicht mehr geöffnet" : "Verknüpft mit einem Block in " + l.source;
     b.hidden = false; b.className = l.gone ? "gone" : "";
     b.innerHTML = l.gone
-      ? '<span class="txt"><b>Verbindung getrennt.</b> Die Mitschrift in ' + esc(l.source) + " ist nicht mehr geöffnet. Die Grafik bleibt hier gespeichert und lässt sich in die Mitschrift ziehen.</span>"
-      : '<span class="txt"><b>Bearbeitet aus ' + esc(l.source) + "</b>" + (l.note ? " · " + esc(l.note) : "") + ". " + (l.live ? "Jede Änderung erscheint sofort in der Mitschrift." : "Mit „In Skriva übernehmen“ (Strg+Enter) zurückschreiben.") + "</span>" +
+      ? '<span class="txt" title="Die Grafik bleibt hier gespeichert und lässt sich in die Mitschrift ziehen."><b>Verbindung getrennt</b> · die Mitschrift ist nicht mehr geöffnet</span>'
+      : '<span class="txt" title="' + (l.live ? "Jede Änderung erscheint sofort in der Mitschrift." : "Mit „In Skriva übernehmen“ (Strg+Enter) zurückschreiben.") + '">↔ <b>' + esc(l.source) + "</b>" + (l.note ? " · " + esc(l.note) : "") + "</span>" +
         '<label title="Änderungen sofort in die Mitschrift schreiben"><input type="checkbox" id="liveSync"' + (l.live ? " checked" : "") + "> Live</label>" +
         '<button class="btn sm" id="btnUnlink" title="Verbindung lösen; die Grafik bleibt in Diaplot">Lösen</button>';
     const live = $("liveSync");

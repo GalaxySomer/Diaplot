@@ -4,8 +4,17 @@
 const Editors = {};   // je Art: { mount(ctx) → { render(), destroy?(), key?(e), zoomed?() } }
 const UI = {
   el(html) { const t = document.createElement("template"); t.innerHTML = html.trim(); return t.content.firstElementChild; },
-  sec(parent, title, extra) {
+  // Abschnitt der rechten Leiste. closed: zugeklappt, bis man ihn öffnet (Zustand bleibt je Titel erhalten)
+  open: {},
+  sec(parent, title, extra, closed) {
     const s = UI.el('<div class="ip-sec"><h3>' + title + '<span class="sp"></span>' + (extra || "") + "</h3></div>");
+    if (closed != null) {
+      const key = String(title).replace(/<[^>]+>/g, "");
+      s.classList.add("fold");
+      const isOpen = key in UI.open ? UI.open[key] : !closed;
+      s.classList.toggle("shut", !isOpen);
+      s.firstChild.onclick = e => { if (e.target.closest("button")) return; s.classList.toggle("shut"); UI.open[key] = !s.classList.contains("shut"); };
+    }
     parent.appendChild(s); return s;
   },
   // Eingabefeld; on(value) bei jeder Änderung
@@ -40,7 +49,7 @@ const UI = {
     });
     parent.appendChild(s); return s;
   },
-  PALETTE: ["#1f2933", "#2a78d6", "#eb6834", "#1baf7a", "#eda100", "#e34948", "#6250d6", "#e87ba4", "#008300", "#8a95a3", "#ffffff"],
+  PALETTE: ["#1f2933", "#2a78d6", "#1baf7a", "#eda100", "#eb6834", "#e34948", "#6250d6", "#ffffff"],
   // Farbfelder + freie Farbe; allowNone für „keine Füllung“
   swatches(parent, value, on, allowNone) {
     const s = UI.el('<div class="swatches"></div>');
