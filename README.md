@@ -48,3 +48,13 @@ git add -A && git commit && git push
 ```
 
 Der HUB vergleicht die Prüfsummen und bietet das Update an.
+
+### Abhängigkeiten (requires)
+
+In `app/features.json` lässt sich festlegen, was die App-Version oder ein einzelnes Feature voraussetzt. Der HUB (ab 2.4.0) prüft das vor dem Installieren und Aktualisieren:
+
+```json
+"requires": { "hub": "2.4.0", "apps": { "skriva": "2.3.0" } }
+```
+
+Oben in der Datei gilt es für die ganze App, an einem Feature nur für dieses Feature. Ist der HUB zu alt, bietet er zuerst ein HUB-Update an; fehlt eine andere App oder ist sie zu alt, installiert oder aktualisiert er sie vorher. `node tools/build.js` prüft die Angaben und schreibt sie ins Manifest. Neue Features brauchen keine neue HUB-Version.

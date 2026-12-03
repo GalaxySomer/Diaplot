@@ -1,5 +1,6 @@
 {
   "app": "Diaplot",
+  "requires": { "hub": "2.3.0" },
   "features": [
     { "id": "core", "name": "Grundprogramm", "required": true, "icon": "◆",
       "desc": "Diagramme (Säulen, Balken, Linie, Kreis, Punkte) mit Datentabelle, Koordinatensysteme mit Funktionen, Vektorgrafiken und Bilder beschriften. Export als PNG und SVG, Drag & Drop in Skriva und Bearbeiten von Skriva-Grafiken." },
