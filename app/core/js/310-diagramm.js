@@ -17,22 +17,20 @@ Editors.chart = {
       const I = ctx.insp; I.innerHTML = "";
       const s = st();
       UI.seg(UI.sec(I, "Art"), KIND, s.kind, v => ctx.change(() => { st().kind = v; }) || syncVis(), "grid");
-      const lab = UI.sec(I, "Beschriftung");
+      const lab = UI.sec(I, "Beschriftung", "", true);
       UI.input(lab, "Titel", s.title, v => ctx.change(() => { st().title = v; }, "title"), { placeholder: "optional" });
       axSec = UI.el("<div></div>"); lab.appendChild(axSec);
       UI.input(axSec, "x-Achse", s.xlabel, v => ctx.change(() => { st().xlabel = v; }, "xl"), { placeholder: "z. B. Monat" });
       UI.input(axSec, "y-Achse", s.ylabel, v => ctx.change(() => { st().ylabel = v; }, "yl"), { placeholder: "z. B. Euro" });
       axSec.style.cssText = "display:flex;flex-direction:column;gap:8px";
-      const look = UI.sec(I, "Darstellung");
+      const look = UI.sec(I, "Darstellung", "", true);
       stackChk = UI.check(look, "Gestapelt", s.stacked, v => ctx.change(() => { st().stacked = v; }), "Reihen übereinander statt nebeneinander");
       UI.check(look, "Werte anzeigen", s.values, v => ctx.change(() => { st().values = v; }), "Zahlen an Säulen, Punkten und Kreisstücken");
       UI.range(look, "Höhe", s.h || 320, 200, 640, 10, v => ctx.change(() => { st().h = v; }, "h"), v => v + " px");
-      colorsSec = UI.sec(I, "Farben", '<button class="mini" data-a="reset" title="Standardfarben">↺</button>');
+      colorsSec = UI.sec(I, "Farben", '<button class="mini" data-a="reset" title="Standardfarben">↺</button>', true);
       colorsSec.querySelector("[data-a=reset]").onclick = () => ctx.change(() => { delete st().colors; }) || colors();
       colors();
       if (String(s.src || "").startsWith("table:")) UI.note(UI.sec(I, "Daten"), "Die Werte stammen aus einer <b>Tabelle der Mitschrift</b>. Solange du sie hier nicht änderst, bleibt das Diagramm mit der Tabelle verbunden.", true);
-      const tip = UI.sec(I, "Tipp");
-      tip.insertAdjacentHTML("beforeend", '<div class="hint">Werte aus Excel oder einer Skriva-Tabelle kannst du direkt in die Datentabelle einfügen (Strg+V). Mit <b>⠿ In Mitschrift ziehen</b> oben landet das Diagramm als bearbeitbarer Block in Skriva.</div>');
       syncVis();
     }
     function names() {
@@ -59,8 +57,8 @@ Editors.chart = {
     }
 
     /* Datentabelle */
-    const card = UI.el('<div class="data-card"><div class="data-head"><b>Daten</b><span class="hint">Erste Zeile: Namen der Reihen · erste Spalte: Kategorien</span><span class="sp"></span>' +
-      '<button class="btn sm" data-a="row">＋ Zeile</button><button class="btn sm" data-a="col">＋ Reihe</button><button class="btn sm" data-a="swap" title="Zeilen und Spalten tauschen">⇄ Tauschen</button></div><div class="grid-wrap"><table class="dgrid"></table></div></div>');
+    const card = UI.el('<div class="data-card"><div class="data-head"><b title="Erste Zeile: Namen der Reihen · erste Spalte: Kategorien. Werte aus Excel lassen sich mit Strg+V einfügen.">Daten</b><span class="sp"></span>' +
+      '<button class="mini" data-a="row" title="Zeile hinzufügen">＋ Zeile</button><button class="mini" data-a="col" title="Reihe hinzufügen">＋ Reihe</button><button class="mini" data-a="swap" title="Zeilen und Spalten tauschen">⇄</button></div><div class="grid-wrap"><table class="dgrid"></table></div></div>');
     ctx.below.appendChild(card);
     const tbl = card.querySelector("table");
     const rows = () => st().rows || (st().rows = [[""]]);

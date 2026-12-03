@@ -8,60 +8,44 @@
 </head>
 <body>
 <header id="bar">
-  <button class="ib" id="btnLib" title="Meine Grafiken ein-/ausblenden">☰</button>
-  <span class="logo"><img src="core/assets/diaplot.svg" alt="">Diaplot</span>
-  <div class="split">
-    <button class="btn primary" id="btnNew" title="Neues Diagramm">＋ Neu</button>
-    <div class="dd">
-      <button class="btn primary caret" id="btnNewMore" aria-haspopup="menu" title="Was möchtest du erstellen?">▾</button>
-      <div class="drop" id="newMenu" role="menu"></div>
-    </div>
-  </div>
-  <button class="ib" id="btnOpen" title="Datei öffnen (Diaplot-Datei oder Bild)">📂</button>
-  <div class="dd">
-    <button class="ib" id="btnExport" aria-haspopup="menu" title="Speichern und exportieren">⬇</button>
-    <div class="drop" id="exportMenu" role="menu">
-      <button data-x="file"><span>💾</span>Als Diaplot-Datei speichern<small>Strg+S</small></button>
-      <button data-x="png"><span>🖼</span>Als PNG-Bild exportieren</button>
-      <button data-x="svg"><span>✒</span>Als SVG exportieren<small>verlustfrei</small></button>
-      <button data-x="copy"><span>⧉</span>Als Bild kopieren<small>Strg+Umschalt+C</small></button>
-    </div>
-  </div>
-  <span class="sep"></span>
-  <button class="ib" id="btnUndo" title="Rückgängig (Strg+Z)">↶</button>
-  <button class="ib" id="btnRedo" title="Wiederholen (Strg+Y)">↷</button>
-  <input id="docName" spellcheck="false" placeholder="Ohne Titel" title="Name der Grafik">
-  <span class="kind-chip" id="kindChip"></span>
-  <span class="spacer"></span>
+  <button class="ib doc-only" id="btnHome" title="Zurück zu allen Grafiken">‹</button>
+  <span class="logo start-only"><img src="core/assets/diaplot.svg" alt="">Diaplot</span>
+  <input id="docName" class="doc-only" spellcheck="false" placeholder="Ohne Titel" title="Name der Grafik">
   <span class="link-chip" id="linkChip" hidden></span>
+  <span class="spacer"></span>
+  <button class="ib doc-only" id="btnUndo" title="Rückgängig (Strg+Z)">↶</button>
+  <button class="ib doc-only" id="btnRedo" title="Wiederholen (Strg+Y)">↷</button>
+  <button class="ib start-only" id="btnOpen" title="Datei öffnen (Diaplot-Datei oder Bild)">📂</button>
+  <div class="dd doc-only">
+    <button class="ib" id="btnExport" aria-haspopup="menu" title="Speichern, exportieren, öffnen">⋯</button>
+    <div class="drop right" id="exportMenu" role="menu">
+      <button data-x="copy"><span>⧉</span>Als Bild kopieren<small>Strg+Umschalt+C</small></button>
+      <button data-x="png"><span>🖼</span>Als PNG speichern</button>
+      <button data-x="svg"><span>✒</span>Als SVG speichern</button>
+      <button data-x="file"><span>💾</span>Als Diaplot-Datei speichern<small>Strg+S</small></button>
+      <hr>
+      <button data-x="open"><span>📂</span>Datei öffnen …<small>Strg+O</small></button>
+    </div>
+  </div>
   <button class="btn" id="btnApplyBack" hidden title="Änderungen in die Mitschrift zurückschreiben (Strg+Enter)">↩ In Skriva übernehmen</button>
-  <span class="drag" id="dragHandle" draggable="true" title="In eine Mitschrift von Skriva ziehen, in Word, PowerPoint oder auf den Desktop">⠿ In Mitschrift ziehen</span>
+  <span class="drag doc-only" id="dragHandle" draggable="true" title="In eine Mitschrift von Skriva ziehen, in Word, PowerPoint oder auf den Desktop">⠿ In Mitschrift ziehen</span>
 </header>
-
-<aside id="lib">
-  <div class="lib-head"><b>Meine Grafiken</b><span class="cnt" id="libCount"></span></div>
-  <input id="libSearch" placeholder="Suchen …" spellcheck="false">
-  <div id="libList"></div>
-  <div class="lib-foot small" id="libFoot">Im Programm gespeichert · zum Einfügen in eine Mitschrift ziehen</div>
-</aside>
 
 <main id="stage">
   <div id="banner" hidden></div>
   <div id="welcome" hidden>
-    <div class="w-hero">
-      <img src="core/assets/diaplot.svg" alt="">
-      <div><h1>Diagramme und Grafiken</h1><p>Erstelle Diagramme, Koordinatensysteme und Zeichnungen und ziehe sie direkt in deine Mitschriften. Grafiken aus Skriva öffnest du dort mit <b>◆ Diaplot</b>.</p></div>
-    </div>
-    <h2 class="sec">Neu erstellen</h2>
+    <h1 class="w-title">Was möchtest du erstellen?</h1>
     <div class="w-kinds" id="wKinds"></div>
-    <h2 class="sec" data-feature="vorlagen">Vorlagen</h2>
-    <div class="w-tpls" id="wTpls" data-feature="vorlagen"></div>
+    <details class="w-more" data-feature="vorlagen"><summary>Oder mit einer Vorlage beginnen</summary><div class="w-tpls" id="wTpls"></div></details>
+    <div class="w-lib-head"><h2 class="sec">Meine Grafiken <span class="cnt" id="libCount"></span></h2><span class="spacer"></span><input id="libSearch" placeholder="Suchen …" spellcheck="false" hidden></div>
+    <div id="libList"></div>
   </div>
   <div id="editor" hidden>
+    <div id="above"></div>
     <div id="canvasCard"><div id="canvasHost"></div></div>
     <div id="below"></div>
   </div>
-  <div id="zoomBar" hidden><button data-z="out" title="Verkleinern">−</button><span id="zoomVal">100 %</span><button data-z="in" title="Vergrößern">＋</button><button data-z="fit" title="Einpassen">⤢</button></div>
+  <div id="zoomBar" hidden><button data-z="out" title="Verkleinern">−</button><button id="zoomVal" data-z="fit" title="Einpassen">100 %</button><button data-z="in" title="Vergrößern">＋</button></div>
 </main>
 
 <section id="insp"></section>

@@ -27,10 +27,10 @@ Editors.plot = {
       });
       const add = () => { if (st().fns.length >= 8) return; ctx.change(() => st().fns.push("")); inspector(); const ins = ctx.insp.querySelectorAll(".fn-row .in"); ins[ins.length - 1].focus(); };
       UI.btn(UI.row(fs), "＋ Funktion", add).disabled = s.fns.length >= 8;
-      fs.insertAdjacentHTML("beforeend", '<div class="hint">Schreibweise: <code>2x^2 - 3</code>, <code>sin(x)</code>, <code>sqrt(x)</code>, <code>e^x</code>, <code>|x|</code>. Mit <code>g(x) = f(x) + 1</code> kannst du andere Funktionen benutzen.</div>');
-      const pt = UI.sec(I, "Punkte");
+      fs.insertAdjacentHTML("beforeend", '<div class="hint" title="Auch sqrt(x), e^x, |x|. Mit g(x) = f(x) + 1 lassen sich andere Funktionen benutzen.">z. B. <code>2x^2 - 3</code> oder <code>sin(x)</code></div>');
+      const pt = UI.sec(I, "Punkte", "", true);
       UI.input(pt, "", s.pts, v => ctx.change(() => { st().pts = v; }, "pts"), { placeholder: "z. B. A(1|2); B(-3|0,5)" });
-      const ra = UI.sec(I, "Bereich");
+      const ra = UI.sec(I, "Bereich", "", true);
       const r1 = UI.row(ra), r2 = UI.row(ra);
       [["x0", "x von", r1], ["x1", "bis", r1], ["y0", "y von", r2], ["y1", "bis", r2]].forEach(([k, l, p]) => {
         rangeIns[k] = UI.input(p, l, numDe(s[k]), (v, i) => {
@@ -44,12 +44,12 @@ Editors.plot = {
       UI.btn(bt, "↕ Einpassen", () => { ctx.change(fitY); syncRange(); }, "", "y-Bereich an die Funktionen anpassen");
       UI.btn(bt, "1:1", () => { ctx.change(equal); syncRange(); }, "", "Gleiche Einheit auf beiden Achsen");
       UI.btn(bt, "Standard", () => { ctx.change(() => Object.assign(st(), { x0: -10, x1: 10, y0: -7, y1: 7 })); syncRange(); }, "", "−10 bis 10");
-      const lk = UI.sec(I, "Darstellung");
+      const lk = UI.sec(I, "Darstellung", "", true);
       UI.check(lk, "Gitter (Kästchen)", s.grid, v => ctx.change(() => { st().grid = v; }));
       UI.check(lk, "Besondere Punkte", s.special, v => ctx.change(() => { st().special = v; }), "Nullstellen, Hoch-/Tiefpunkte und Schnittpunkt mit der y-Achse");
       UI.input(lk, "Titel", s.title, v => ctx.change(() => { st().title = v; }, "title"), { placeholder: "optional" });
       UI.range(lk, "Höhe", s.h || 360, 220, 640, 10, v => ctx.change(() => { st().h = v; }, "h"), v => v + " px");
-      UI.sec(I, "Bedienung").insertAdjacentHTML("beforeend", '<div class="hint">In der Grafik ziehen = verschieben, Mausrad = zoomen (Umschalt: nur x, Alt: nur y). Beim Überfahren zeigt Diaplot die Funktionswerte.</div>');
+
     }
     function syncRange() { for (const k in rangeIns) if (document.activeElement !== rangeIns[k]) { rangeIns[k].value = numDe(st()[k]); rangeIns[k].classList.remove("bad"); } }
     function round() { const s = st(), r = v => +(+v).toPrecision(6); s.x0 = r(s.x0); s.x1 = r(s.x1); s.y0 = r(s.y0); s.y1 = r(s.y1); }

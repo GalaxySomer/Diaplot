@@ -8,7 +8,7 @@ const App = {
     const self = this;
     return {
       get doc() { return self.doc; },
-      host: $("canvasHost"), below: $("below"), insp: $("insp"),
+      host: $("canvasHost"), above: $("above"), below: $("below"), insp: $("insp"),
       // Änderung mit Rückgängig: gleiche Taste (key) kurz hintereinander wird zusammengefasst (Tippen)
       change(fn, key) { self.snapshot(key); fn(); self.changed(); },
       snapshot: key => self.snapshot(key),
@@ -43,7 +43,6 @@ const App = {
     document.body.classList.remove("no-doc");
     $("welcome").hidden = true; $("editor").hidden = false; $("zoomBar").hidden = false;
     $("docName").value = d.name; $("docName").disabled = false;
-    $("kindChip").textContent = KINDS[d.kind].icon + " " + KINDS[d.kind].name;
     $("dragHandle").classList.remove("off");
     this.mount();
     Link.show();
@@ -55,7 +54,7 @@ const App = {
     // frische Fläche, damit keine Maus-Ereignisse des vorigen Editors übrig bleiben
     const old = $("canvasHost"), fresh = document.createElement("div");
     fresh.id = "canvasHost"; old.replaceWith(fresh);
-    $("below").innerHTML = ""; $("insp").innerHTML = "";
+    $("above").innerHTML = ""; $("below").innerHTML = ""; $("insp").innerHTML = "";
     this.ed = Editors[this.doc.kind].mount(this.ctx());
     this.ed.render();
     this.fit();
@@ -65,9 +64,9 @@ const App = {
     this.doc = null; this.ed = null;
     document.body.classList.add("no-doc");
     $("welcome").hidden = false; $("editor").hidden = true; $("zoomBar").hidden = true;
-    $("docName").value = ""; $("docName").disabled = true; $("kindChip").textContent = "";
+    $("docName").value = ""; $("docName").disabled = true;
     $("dragHandle").classList.add("off");
-    $("insp").innerHTML = ""; $("canvasHost").innerHTML = ""; $("below").innerHTML = "";
+    $("insp").innerHTML = ""; $("canvasHost").innerHTML = ""; $("above").innerHTML = ""; $("below").innerHTML = "";
     Link.show(); Lib.render(); this.syncUndo();
   },
   async create(kind, data, name) {
@@ -85,11 +84,11 @@ const App = {
     if (!svg) return;
     const { w, h } = Render.size(svg);
     const avail = $("stage").clientWidth - 52 - 36;
-    const z = this.zoom || clamp(avail / w, 0.3, 1.5);
+    const z = this.zoom || clamp(avail / w, 0.3, 1.1);
     this.z = z;
     svg.style.width = Math.round(w * z) + "px"; svg.style.height = Math.round(h * z) + "px";
     svg.setAttribute("width", Math.round(w * z)); svg.setAttribute("height", Math.round(h * z));
-    $("zoomVal").textContent = Math.round(z * 100) + " %" + (this.zoom ? "" : " ⤢");
+    $("zoomVal").textContent = Math.round(z * 100) + " %";
   },
   setZoom(z) { this.zoom = z ? clamp(z, 0.25, 4) : 0; prefs.set("zoom", this.zoom); this.fit(); if (this.ed && this.ed.zoomed) this.ed.zoomed(); },
   /* Speichern (verzögert) mit Vorschaubild; danach Live-Abgleich mit Skriva */
@@ -121,21 +120,20 @@ $("zoomBar").addEventListener("click", e => {
 window.addEventListener("resize", () => App.fit());
 function fillNewMenu() {
   const items = Object.entries(KINDS).filter(([k]) => kindOk(k));
-  $("newMenu").innerHTML = items.map(([k, v]) => '<button data-new="' + k + '"><span>' + v.icon + "</span><div>" + esc(v.name) + "<em>" + esc(v.desc) + "</em></div></button>").join("");
-  $("wKinds").innerHTML = items.map(([k, v]) => '<button class="w-card" data-new="' + k + '"><span class="ic">' + v.icon + "</span><b>" + esc(v.name) + "</b><small>" + esc(v.desc) + "</small></button>").join("");
+  $("wKinds").innerHTML = items.map(([k, v]) => '<button class="w-kind" data-new="' + k + '" title="' + esc(v.desc) + '"><span class="ic">' + v.icon + "</span>" + esc(v.name) + "</button>").join("");
 }
 document.addEventListener("click", e => {
   const b = e.target.closest("[data-new]"); if (!b) return;
   closeMenus(); App.create(b.dataset.new);
 });
-$("btnNew").onclick = () => App.create(prefs.get("lastKind", "chart"));
-bindMenu($("btnNewMore"), $("newMenu"));
+$("btnHome").onclick = async () => { await App.flush(); prefs.set("last", ""); App.close(); };
 bindMenu($("btnExport"), $("exportMenu"));
 $("exportMenu").addEventListener("click", e => { const b = e.target.closest("[data-x]"); if (b) { closeMenus(); exportAs(b.dataset.x); } });
 
 /* ---------- Export ---------- */
 async function exportAs(kind) {
   const d = App.doc;
+  if (kind === "open") return $("btnOpen").click();
   if (!d) return toast("Erst eine Grafik öffnen oder erstellen.");
   const name = fileSafe(d.name);
   try {
