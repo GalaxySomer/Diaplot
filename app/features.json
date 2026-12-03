@@ -1,0 +1,11 @@
+{
+  "app": "Diaplot",
+  "features": [
+    { "id": "core", "name": "Grundprogramm", "required": true, "icon": "◆",
+      "desc": "Diagramme (Säulen, Balken, Linie, Kreis, Punkte) mit Datentabelle, Koordinatensysteme mit Funktionen, Vektorgrafiken und Bilder beschriften. Export als PNG und SVG, Drag & Drop in Skriva und Bearbeiten von Skriva-Grafiken." },
+    { "id": "funktionsgrafik", "name": "Funktionsgrafik (Grafik-Werkzeug)", "icon": "📐",
+      "desc": "Das Grafik-Werkzeug aus Skriva: Funktionsgrafiken für Wirtschaft und Mathe mit Schnittpunkten, Flächen, Hilfslinien und Wertekästen. Nötig, um Skriva-Grafiken in Diaplot zu öffnen." },
+    { "id": "vorlagen", "name": "Vorlagen", "icon": "🗂",
+      "desc": "Fertige Vorlagen zum Loslegen: Umfrage-Ergebnisse, Messreihe, Anteile, Parabel, Flussdiagramm, Mindmap und mehr." }
+  ]
+}

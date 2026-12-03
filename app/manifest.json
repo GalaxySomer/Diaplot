@@ -1,0 +1,182 @@
+{
+ "schema": 1,
+ "app": "Diaplot",
+ "version": "1.0.0",
+ "date": "2026-12-03",
+ "repo": "GalaxySomer/Diaplot",
+ "branch": "main",
+ "hub": {
+  "latest": "2.3.0",
+  "release": "https://github.com/GalaxySomer/Mitschriften_HUB/releases/tag/hub-v2.3.0"
+ },
+ "features": [
+  {
+   "id": "core",
+   "name": "Grundprogramm",
+   "required": true,
+   "icon": "◆",
+   "desc": "Diagramme (Säulen, Balken, Linie, Kreis, Punkte) mit Datentabelle, Koordinatensysteme mit Funktionen, Vektorgrafiken und Bilder beschriften. Export als PNG und SVG, Drag & Drop in Skriva und Bearbeiten von Skriva-Grafiken.",
+   "deps": [],
+   "version": "1.0.0",
+   "size": 144946,
+   "hash": "3fde23492cce500c13ba4c32ae9ffeaa8ea90a1a56f0702c4911842ee898f511"
+  },
+  {
+   "id": "funktionsgrafik",
+   "name": "Funktionsgrafik (Grafik-Werkzeug)",
+   "icon": "📐",
+   "desc": "Das Grafik-Werkzeug aus Skriva: Funktionsgrafiken für Wirtschaft und Mathe mit Schnittpunkten, Flächen, Hilfslinien und Wertekästen. Nötig, um Skriva-Grafiken in Diaplot zu öffnen.",
+   "deps": [],
+   "required": false,
+   "version": "1.0.0",
+   "size": 58825,
+   "hash": "e249888136ab3a8c80d78a5ef36e52e5dc2f3bedac30424edb2b13452851d43b"
+  },
+  {
+   "id": "vorlagen",
+   "name": "Vorlagen",
+   "icon": "🗂",
+   "desc": "Fertige Vorlagen zum Loslegen: Umfrage-Ergebnisse, Messreihe, Anteile, Parabel, Flussdiagramm, Mindmap und mehr.",
+   "deps": [],
+   "required": false,
+   "version": "1.0.0",
+   "size": 4900,
+   "hash": "165ef0eb4c50a01e8024b4a4b3a1d84c3c56075fd153033122c1ebaa15768681"
+  }
+ ],
+ "files": [
+  {
+   "path": "index.template.html",
+   "feature": "core",
+   "type": "template",
+   "size": 3814,
+   "sha256": "46c54f9d203a969decd9b68fecbc796a76d09549c14c792208a8358a6044d727"
+  },
+  {
+   "path": "core/css/100-diaplot.css",
+   "feature": "core",
+   "type": "css",
+   "size": 19016,
+   "sha256": "54af9d3afaf7628ac2acc6cff7e7c1589cbc667a8d0ad9e01727fee23a769e30"
+  },
+  {
+   "path": "core/css/110-viz.css",
+   "feature": "core",
+   "type": "css",
+   "size": 3067,
+   "sha256": "1b2809008ec2bbfe0dd0b2850c5ec592f7007b0b89b3b3200553afe042f71f3a"
+  },
+  {
+   "path": "features/funktionsgrafik/css/210-grafik-werkzeug.css",
+   "feature": "funktionsgrafik",
+   "type": "css",
+   "size": 4413,
+   "sha256": "045dd8457d47c0d0674568209cdb7536b5a727c9acbc174c42f43054994ab71d"
+  },
+  {
+   "path": "core/js/100-basis.js",
+   "feature": "core",
+   "type": "js",
+   "size": 6020,
+   "sha256": "b7550a458977a43f35cb0c5fb77d8b1873a956d53bf266329f56e5a9ddd6a985"
+  },
+  {
+   "path": "core/js/110-viz.js",
+   "feature": "core",
+   "type": "js",
+   "size": 7213,
+   "sha256": "c3ea728f3763470186148927c24f30dcec73b77ec75888e4b3b70582617dfd4b"
+  },
+  {
+   "path": "core/js/120-render.js",
+   "feature": "core",
+   "type": "js",
+   "size": 28895,
+   "sha256": "924fef36a54ae60d14bcb385cdb03a7f57d1b16b6a23f0a5038809911f52f657"
+  },
+  {
+   "path": "core/js/200-dokumente.js",
+   "feature": "core",
+   "type": "js",
+   "size": 7523,
+   "sha256": "30a1eab9939276ac9ac9f0ea005c8d9ee623f891b1cf08b23b23ed3caa0607b3"
+  },
+  {
+   "path": "core/js/300-inspektor.js",
+   "feature": "core",
+   "type": "js",
+   "size": 4098,
+   "sha256": "08f22171014186fc7cf772a125a2b9c04d717a623b9b675649fb54e56d806af7"
+  },
+  {
+   "path": "core/js/310-diagramm.js",
+   "feature": "core",
+   "type": "js",
+   "size": 9393,
+   "sha256": "4903b1bd42ce1a702d5f3ff23a2e0c0937e3083f48dea3938d10bc21306c37af"
+  },
+  {
+   "path": "core/js/320-koordinatensystem.js",
+   "feature": "core",
+   "type": "js",
+   "size": 10249,
+   "sha256": "3308c2101cd6b41460857481d22c01ebe5f3780b29a5136017d81408fd7a5591"
+  },
+  {
+   "path": "core/js/330-zeichnen.js",
+   "feature": "core",
+   "type": "js",
+   "size": 27536,
+   "sha256": "8bf9e8541866f9cab81703f82168d322aa67c6e78d6e70ffdb1fd704c7590838"
+  },
+  {
+   "path": "features/funktionsgrafik/js/330-grafik-werkzeug.js",
+   "feature": "funktionsgrafik",
+   "type": "js",
+   "size": 52405,
+   "sha256": "6907f15af0bafecaa156c12ad66058f1375d7f81001f90d421005b2f4a4c51a3"
+  },
+  {
+   "path": "features/funktionsgrafik/js/340-funktionsgrafik-editor.js",
+   "feature": "funktionsgrafik",
+   "type": "js",
+   "size": 2007,
+   "sha256": "57243edd37e0d7b9269c40dabd414bf26866b9219c07b835a512b31387eac930"
+  },
+  {
+   "path": "core/js/400-app.js",
+   "feature": "core",
+   "type": "js",
+   "size": 12774,
+   "sha256": "99d7ac633757acc01f506f4b1d9b0b4d52b5421d36f6b8e3628f69ccb0120d15"
+  },
+  {
+   "path": "core/js/450-hub-link.js",
+   "feature": "core",
+   "type": "js",
+   "size": 3637,
+   "sha256": "a96f8dcf86a350a304b00b40df2296cee4be6677abf2f158087451964cab27d8"
+  },
+  {
+   "path": "features/vorlagen/js/500-vorlagen.js",
+   "feature": "vorlagen",
+   "type": "js",
+   "size": 4900,
+   "sha256": "43989f456e044bc6ca5f0c14fe9c9a7b02a523a0ff97e83f27e9be3d422ac57d"
+  },
+  {
+   "path": "core/js/900-start.js",
+   "feature": "core",
+   "type": "js",
+   "size": 626,
+   "sha256": "580dfeff7ae5cff3920b3bc7c35e981cfd5bb0d9ecbff7ffab208aa6a0e0f1ad"
+  },
+  {
+   "path": "core/assets/diaplot.svg",
+   "feature": "core",
+   "type": "asset",
+   "size": 1085,
+   "sha256": "66968020d095675c77da316e7ad5d0879d5428e6c1d30eace651ab24431f7171"
+  }
+ ]
+}

@@ -1,0 +1,45 @@
+/* Aus Skriva übernommen: Diagramme und Koordinatensystem */
+/* ---------- Koordinatensystem und Diagramme ---------- */
+.viz-host { position: relative; outline: none; }
+.viz-svg { display: block; width: 100%; height: auto; font: 12px system-ui, sans-serif; user-select: none; touch-action: none; }
+.viz-tip { position: absolute; display: none; pointer-events: none; background: #fff; color: var(--text); border: 1px solid var(--line); border-radius: 6px; padding: 5px 8px; font-size: 12.5px; line-height: 1.45; box-shadow: 0 3px 12px rgba(20,30,50,.14); white-space: nowrap; z-index: 5; }
+.viz-sw { display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-right: 5px; vertical-align: 0; }
+.viz-empty { padding: 26px; text-align: center; color: var(--muted); border: 1px dashed var(--line); border-radius: 8px; }
+.plot-svg { background: #fff; border: 1px solid var(--line); border-radius: 6px; cursor: crosshair; }
+.pl-minor { stroke: #eef1f5; stroke-width: 1; }
+.pl-major { stroke: #dde2e9; stroke-width: 1; }
+.pl-axes line { stroke: #4a5563; stroke-width: 1.3; }
+.pl-arrow { fill: #4a5563; }
+.pl-axname { fill: #4a5563; font-style: italic; font-size: 14px; }
+.pl-ticks text { fill: #5f6b7a; font-size: 11.5px; paint-order: stroke; stroke: #fff; stroke-width: 3px; }
+.pl-tick { stroke: #4a5563; }
+.pl-curve { fill: none; stroke-width: 2.2; stroke-linejoin: round; stroke-linecap: round; }
+.pl-special circle { fill: #fff; stroke-width: 2; cursor: help; }
+.pl-points circle { fill: var(--text); stroke: #fff; stroke-width: 2; cursor: help; }
+.pl-points text { fill: var(--text); font-weight: 600; font-size: 13px; paint-order: stroke; stroke: #fff; stroke-width: 3px; }
+.pl-legbox { fill: rgba(255,255,255,.92); stroke: var(--line); }
+.pl-legend text { fill: var(--text); font-size: 13px; }
+.pl-title { fill: var(--text); font-weight: 600; font-size: 13.5px; }
+.pl-cross { stroke: #9aa5b3; stroke-dasharray: 3 3; }
+.pl-dot { stroke: #fff; stroke-width: 2; }
+.pl-hover { pointer-events: none; }
+.plot-info { margin-top: 4px; color: var(--muted); }
+.plot-info:empty { display: none; }
+.plot-err { color: var(--danger); }
+.chart-row + .chart-row, .chart-row + .ch-own { margin-top: 6px; }
+.ch-grid line { stroke: #e4e8ee; }
+.ch-grid line.ch-base { stroke: #8a95a3; }
+.ch-grid text, .ch-cat { fill: #5f6b7a; font-size: 11.5px; }
+.ch-title { fill: var(--text); font-weight: 600; font-size: 14px; }
+.ch-axtitle { fill: #5f6b7a; font-size: 12px; }
+.ch-legend text { fill: var(--text); font-size: 12.5px; }
+.ch-bar, .ch-slice { cursor: default; }
+.ch-bar:hover, .ch-slice:hover { filter: brightness(1.08); }
+.ch-slice { stroke: #fff; stroke-width: 2; }
+.ch-line { fill: none; stroke-width: 2; stroke-linejoin: round; }
+.ch-dot { stroke: #fff; stroke-width: 2; }
+.ch-leader { stroke: #9aa5b3; }
+.ch-plabel { fill: var(--text); font-size: 12px; }
+.ch-note { fill: var(--muted); font-size: 11.5px; }
+.ch-val { fill: #3c4257; font-size: 11.5px; font-weight: 600; paint-order: stroke; stroke: #fff; stroke-width: 3px; }
+.ch-val.in { fill: #fff; stroke: none; }
