@@ -126,6 +126,7 @@ document.addEventListener("click", e => {
   const b = e.target.closest("[data-new]"); if (!b) return;
   closeMenus(); App.create(b.dataset.new);
 });
+$("btnTpls").onclick = () => { const open = $("wTpls").hidden; $("wTpls").hidden = !open; $("btnTpls").setAttribute("aria-expanded", open); };
 $("btnHome").onclick = async () => { await App.flush(); prefs.set("last", ""); App.close(); };
 bindMenu($("btnExport"), $("exportMenu"));
 $("exportMenu").addEventListener("click", e => { const b = e.target.closest("[data-x]"); if (b) { closeMenus(); exportAs(b.dataset.x); } });
