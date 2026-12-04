@@ -168,6 +168,9 @@ async function openFile(f) {
     await Docs.save(d); App.open(d);
   } catch (e) { toast("„" + f.name + "“ ließ sich nicht öffnen: " + e.message, 4000); }
 }
+// Im HUB (ab 2.6.1): .diaplot-Dateien, die eine andere App aus ihrem Explorer weiterreicht (z. B. aus Skriva)
+if (window.hubFile && typeof window.hubFile.onFile === "function")
+  window.hubFile.onFile(f => { if (f && f.data) openFile(new File([f.data], f.name, { type: "application/json" })); else toast("„" + (f && f.name) + "“ ließ sich nicht öffnen.", 4000); });
 // Dateien oder Blöcke auf Diaplot ziehen
 let dragDepth = 0;
 const isOwnDrag = () => Drag.active;
