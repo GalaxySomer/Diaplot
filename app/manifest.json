@@ -1,8 +1,8 @@
 {
  "schema": 1,
  "app": "Diaplot",
- "version": "1.1.3",
- "date": "2026-12-04",
+ "version": "1.2.0",
+ "date": "2026-12-16",
  "repo": "GalaxySomer/Diaplot",
  "branch": "main",
  "hub": {
@@ -45,6 +45,21 @@
    "version": "1.0.0",
    "size": 4900,
    "hash": "165ef0eb4c50a01e8024b4a4b3a1d84c3c56075fd153033122c1ebaa15768681"
+  },
+  {
+   "id": "ki",
+   "name": "KI-Assistent",
+   "icon": "✨",
+   "optional": true,
+   "requires": {
+    "hub": "2.11.0"
+   },
+   "desc": "Freiwillig: ein KI-Chat (Claude oder ChatGPT, eigener API-Schlüssel im HUB). Du wählst, was die KI darf: nur chatten, die geöffnete Grafik ansehen, sie bearbeiten oder alle Grafiken in „Meine Grafiken“. Mit Bearbeitungszugriff erstellt und ändert sie Diagramme, Koordinatensysteme und Zeichnungen. Jede Änderung lässt sich rückgängig machen.",
+   "deps": [],
+   "required": false,
+   "version": "1.0.1",
+   "size": 50498,
+   "hash": "daaddd3a567b187f9a207ac32cfdca709f7f31c37030a0fefbbfed11e356fd50"
   }
  ],
  "files": [
@@ -75,6 +90,13 @@
    "type": "css",
    "size": 4413,
    "sha256": "045dd8457d47c0d0674568209cdb7536b5a727c9acbc174c42f43054994ab71d"
+  },
+  {
+   "path": "features/ki/css/800-ki.css",
+   "feature": "ki",
+   "type": "css",
+   "size": 6556,
+   "sha256": "fc8a6f941d457a65ed4ea0e2859226b87938a503b3a2a10a78a6caecb220ae28"
   },
   {
    "path": "core/js/100-basis.js",
@@ -166,6 +188,20 @@
    "type": "js",
    "size": 4900,
    "sha256": "43989f456e044bc6ca5f0c14fe9c9a7b02a523a0ff97e83f27e9be3d422ac57d"
+  },
+  {
+   "path": "features/ki/js/800-ki.js",
+   "feature": "ki",
+   "type": "js",
+   "size": 33302,
+   "sha256": "9b26fd39b389d95091f181a09a2caf8ddc8f9db327b246803f33beb424285b39"
+  },
+  {
+   "path": "features/ki/js/810-ki-diaplot.js",
+   "feature": "ki",
+   "type": "js",
+   "size": 10640,
+   "sha256": "ad4b88c436e9e7d860abeb95e1e9c014a1da198fed3618f6227f50e81af52b10"
   },
   {
    "path": "core/js/900-start.js",
